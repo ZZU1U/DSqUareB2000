@@ -29,7 +29,7 @@
 		android:focusable="false"
 		android:gravity="center|center_vertical"
 		android:text="99"
-		android:textAppearance="?attr/textAppearanceLabelSmall"
+		android:textSize="11sp"
 		android:textColor="?android:textColorPrimary"
 		android:visibility="gone" />
 </LinearLayout>

@@ -18,41 +18,29 @@ package github.paroj.dsub2000.adapter;
 import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 
 import androidx.appcompat.widget.PopupMenu;
 
-import com.google.android.material.button.MaterialButtonToggleGroup;
-import com.google.android.material.chip.Chip;
-
 import java.util.List;
-import java.util.Set;
 
 import github.paroj.dsub2000.R;
 import github.paroj.dsub2000.domain.MusicFolder;
 import github.paroj.dsub2000.util.Util;
 import github.paroj.dsub2000.view.AlbumListCountView;
+import github.paroj.dsub2000.view.BasicListView;
 import github.paroj.dsub2000.view.MainHeaderView;
-import github.paroj.dsub2000.view.MainTileView;
 import github.paroj.dsub2000.view.UpdateView;
 
 public class MainAdapter extends SectionAdapter<Integer> {
 	public static final int VIEW_TYPE_ALBUM_LIST = 1;
 	public static final int VIEW_TYPE_ALBUM_COUNT_LIST = 2;
 
-	/** Header of the lists: shows the page controls instead of a title */
-	public static final String HEADER_LISTS = "lists";
-
 	public interface OnControlsChanged {
-		void onShowSongsChanged(boolean showSongs);
 		/** @param musicFolder the folder to limit the lists to, null for all folders */
 		void onMusicFolderChanged(MusicFolder musicFolder);
 	}
 
-	/** Alpha of the lists the server does not support, they keep their spot to show what is missing */
-	private static final float UNSUPPORTED_ALPHA = 0.38f;
-
-	private final Set<Integer> unsupported;
-	private final boolean showSongs;
 	private final List<MusicFolder> musicFolders;
 	private final MusicFolder selectedFolder;
 	private final OnControlsChanged onControlsChanged;
@@ -61,12 +49,10 @@ public class MainAdapter extends SectionAdapter<Integer> {
 	 * @param musicFolders the folders to choose from, null to hide the folder choice
 	 * @param selectedFolder the folder the lists are limited to, null for all folders
 	 */
-	public MainAdapter(Context context, List<String> headers, List<List<Integer>> sections, Set<Integer> unsupported, OnItemClickedListener onItemClickedListener,
-					   boolean showSongs, List<MusicFolder> musicFolders, MusicFolder selectedFolder, OnControlsChanged onControlsChanged) {
+	public MainAdapter(Context context, List<String> headers, List<List<Integer>> sections, OnItemClickedListener onItemClickedListener,
+					   List<MusicFolder> musicFolders, MusicFolder selectedFolder, OnControlsChanged onControlsChanged) {
 		super(context, headers, sections);
 		this.onItemClickedListener = onItemClickedListener;
-		this.unsupported = unsupported;
-		this.showSongs = showSongs;
 		this.musicFolders = musicFolders;
 		this.selectedFolder = selectedFolder;
 		this.onControlsChanged = onControlsChanged;
@@ -76,7 +62,7 @@ public class MainAdapter extends SectionAdapter<Integer> {
 	public UpdateView.UpdateViewHolder onCreateSectionViewHolder(ViewGroup parent, int viewType) {
 		UpdateView updateView;
 		if(viewType == VIEW_TYPE_ALBUM_LIST) {
-			updateView = new MainTileView(context);
+			updateView = new BasicListView(context);
 		} else  {
 			updateView = new AlbumListCountView(context);
 		}
@@ -87,8 +73,12 @@ public class MainAdapter extends SectionAdapter<Integer> {
 	@Override
 	public void onBindViewHolder(UpdateView.UpdateViewHolder holder, Integer item, int viewType) {
 		UpdateView view = holder.getUpdateView();
-		view.setObject(item);
-		view.setAlpha(unsupported.contains(item) ? UNSUPPORTED_ALPHA : 1f);
+
+		if(viewType == VIEW_TYPE_ALBUM_LIST) {
+			view.setObject(context.getResources().getString(item));
+		} else {
+			view.setObject(item);
+		}
 	}
 
 	@Override
@@ -104,22 +94,28 @@ public class MainAdapter extends SectionAdapter<Integer> {
 	public UpdateView.UpdateViewHolder onCreateHeaderHolder(ViewGroup parent) {
 		return new UpdateView.UpdateViewHolder(new MainHeaderView(context));
 	}
+
 	@Override
 	public void onBindHeaderHolder(UpdateView.UpdateViewHolder holder, String header, int sectionIndex) {
-		bindControls(holder.getUpdateView());
+		View view = holder.getUpdateView();
+		Button folder = view.findViewById(R.id.item_folder);
+
+		String display;
+		if("albums".equals(header)) {
+			display = context.getResources().getString(R.string.main_albums_title);
+			bindFolderButton(folder);
+		} else if("songs".equals(header)) {
+			display = context.getResources().getString(R.string.search_songs);
+			folder.setVisibility(View.GONE);
+		} else {
+			display = header;
+			folder.setVisibility(View.GONE);
+		}
+
+		holder.getUpdateView().setObject(display);
 	}
 
-	private void bindControls(View view) {
-		MaterialButtonToggleGroup mode = view.findViewById(R.id.main_mode);
-		mode.clearOnButtonCheckedListeners();
-		mode.check(showSongs ? R.id.main_mode_songs : R.id.main_mode_albums);
-		mode.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
-			if(isChecked) {
-				onControlsChanged.onShowSongsChanged(checkedId == R.id.main_mode_songs);
-			}
-		});
-
-		final Chip folder = view.findViewById(R.id.main_folder);
+	private void bindFolderButton(Button folder) {
 		if(musicFolders == null) {
 			folder.setVisibility(View.GONE);
 			return;
@@ -127,7 +123,7 @@ public class MainAdapter extends SectionAdapter<Integer> {
 
 		folder.setVisibility(View.VISIBLE);
 		folder.setText(selectedFolder == null ? context.getString(R.string.select_artist_all_folders) : selectedFolder.getName());
-		View.OnClickListener showFolders = v -> {
+		folder.setOnClickListener(v -> {
 			PopupMenu popup = new PopupMenu(context, folder);
 			popup.getMenu().add(0, 0, 0, R.string.select_artist_all_folders);
 			for(int i = 0; i < musicFolders.size(); i++) {
@@ -142,8 +138,6 @@ public class MainAdapter extends SectionAdapter<Integer> {
 				return true;
 			});
 			popup.show();
-		};
-		folder.setOnClickListener(showFolders);
-		folder.setOnCloseIconClickListener(showFolders);
+		});
 	}
 }

@@ -28,7 +28,7 @@ import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import com.google.android.material.materialswitch.MaterialSwitch;
+import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.LinearLayout;
 import com.google.android.material.slider.Slider;
@@ -168,7 +168,7 @@ public class EqualizerFragment extends SubsonicFragment {
 	}
 
 	private void initControls() {
-		MaterialSwitch enabledCheckBox = (MaterialSwitch) rootView.findViewById(R.id.equalizer_enabled);
+		CheckBox enabledCheckBox = (CheckBox) rootView.findViewById(R.id.equalizer_enabled);
 		enabledCheckBox.setChecked(equalizer.getEnabled());
 		enabledCheckBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
 			@Override

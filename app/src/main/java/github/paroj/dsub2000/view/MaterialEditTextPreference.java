@@ -29,7 +29,7 @@ import android.widget.LinearLayout;
 import com.google.android.material.textfield.TextInputLayout;
 
 /**
- * EditTextPreference whose field is shown as a Material 3 outlined text field.
+ * EditTextPreference whose field is shown as an outlined text field.
  *
  * The platform preference creates its EditText in code and puts it straight into the dialog, so it
  * cannot be styled from a layout. Once the platform has added it, the field is moved into a
@@ -64,8 +64,7 @@ public class MaterialEditTextPreference extends EditTextPreference {
 		if(variation == InputType.TYPE_TEXT_VARIATION_PASSWORD || variation == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD) {
 			fieldLayout.setEndIconMode(TextInputLayout.END_ICON_PASSWORD_TOGGLE);
 		}
-		// The layout only draws its outline as the field background when the field has none,
-		// and the platform padding is narrower than the Material 3 one
+		// Let the layout draw the outline and give the text room inside it.
 		editText.setBackground(null);
 		int padding = Math.round(16 * getContext().getResources().getDisplayMetrics().density);
 		editText.setPadding(padding, padding, padding, padding);

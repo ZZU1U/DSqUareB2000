@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [edge]
   workflow_dispatch:
+    inputs:
+      classic_preview:
+        description: Build a side-by-side APK for a physical phone (no emulator job)
+        type: boolean
+        default: false
 
 jobs:
   build:
@@ -18,17 +23,31 @@ jobs:
     - uses: actions/checkout@v6
 
     - name: Build
-      run: sh gradlew --no-daemon assembleRelease
+      env:
+        CLASSIC_PREVIEW: ${{ inputs.classic_preview }}
+      run: |
+        if [ "$CLASSIC_PREVIEW" = 'true' ]; then
+          sh gradlew --no-daemon -PclassicPreview=true :app:assembleFlossRelease
+        else
+          sh gradlew --no-daemon assembleRelease
+        fi
     - name: Sign the apk with debug key
       run: /usr/local/lib/android/sdk/build-tools/34.0.0/apksigner sign --ks debug.keystore --ks-pass pass:android --ks-key-alias androiddebugkey app/build/outputs/apk/floss/release/*-release.apk
 
+    - name: Verify the preview installs separately
+      if: ${{ inputs.classic_preview }}
+      run: |
+        badging=$(/usr/local/lib/android/sdk/build-tools/34.0.0/aapt dump badging app/build/outputs/apk/floss/release/*-release.apk)
+        printf '%s\n' "$badging" | grep -q "^package: name='github\.paroj\.dsub2000\.classicpreview' "
+
     - uses: actions/upload-artifact@v7
       with:
-        name: DSub2000 APK
+        name: ${{ inputs.classic_preview && 'DSub2000 Classic Preview APK' || 'DSub2000 APK' }}
         path: app/build/outputs/apk/floss/release/*-release.apk
         compression-level: 0
 
   instrumented-tests:
+    if: ${{ !inputs.classic_preview }}
     runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v6

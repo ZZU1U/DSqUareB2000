@@ -23,7 +23,7 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
-import com.google.android.material.materialswitch.MaterialSwitch;
+import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -148,7 +148,7 @@ public class SelectShareFragment extends SelectRecyclerFragment<Share> {
 		final EditText nameBox = (EditText)dialogView.findViewById(R.id.get_share_name);
 		final TextView expireBox = (TextView)dialogView.findViewById(R.id.get_share_expire);
 		final TextInputLayout expireLayout = (TextInputLayout)dialogView.findViewById(R.id.get_share_expire_layout);
-		final MaterialSwitch noExpiresBox = (MaterialSwitch)dialogView.findViewById(R.id.get_share_no_expire);
+		final CheckBox noExpiresBox = (CheckBox)dialogView.findViewById(R.id.get_share_no_expire);
 
 		nameBox.setText(share.getDescription());
 		// Local date the share expires on, today if it does not expire yet

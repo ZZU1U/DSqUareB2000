@@ -14,6 +14,25 @@ can play files that your device may not normally support.
     alt="Get it on F-Droid"
     height="80">](https://f-droid.org/packages/github.paroj.dsub2000)
 
+## Test the classic UI on a phone
+
+No Android Studio, local SDK, or emulator is required. After committing and
+pushing your changes, open the fork's **Actions → CI Build → Run workflow**.
+Choose your branch and check **Build a side-by-side APK for a physical phone**.
+If the fork shows a prompt to enable workflows, enable them first.
+
+When the run succeeds, download **DSub2000 Classic Preview APK** from its
+Artifacts section. Unzip it, transfer the APK to your Android phone, and open
+it with the phone's file manager. Android may ask you to allow installs from that
+source. Open **DSub2000 Classic Preview**, add your Navidrome server, and leave the
+cache location at its default. This preview has its own app ID and does not
+replace your existing DSub2000 install or use its settings and cache.
+
+Try the Albums and Songs sections, folder picker (if the server has multiple
+music folders), album grid, Settings, and playback/seek in Now Playing. Check
+both a light and a dark theme. The preview is the FLOSS build and does not
+include Google Cast.
+
 ## Screenshots
 
 | Albums | Sidebar | Current Song |

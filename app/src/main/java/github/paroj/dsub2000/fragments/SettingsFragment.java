@@ -29,6 +29,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.preference.CheckBoxPreference;
 import android.preference.EditTextPreference;
 import android.preference.ListPreference;
 import android.preference.Preference;
@@ -69,7 +70,6 @@ import github.paroj.dsub2000.view.ColorPickerPreference;
 import github.paroj.dsub2000.view.ErrorDialog;
 import github.paroj.dsub2000.view.EditPasswordPreference;
 import github.paroj.dsub2000.view.MaterialEditTextPreference;
-import github.paroj.dsub2000.view.MaterialSwitchPreference;
 
 public class SettingsFragment extends PreferenceCompatFragment implements SharedPreferences.OnSharedPreferenceChangeListener {
 	private final static String TAG = SettingsFragment.class.getSimpleName();
@@ -77,7 +77,7 @@ public class SettingsFragment extends PreferenceCompatFragment implements Shared
 	private final Map<String, ServerSettings> serverSettings = new LinkedHashMap<String, ServerSettings>();
 	private boolean testingConnection;
 	private ListPreference theme;
-    private MaterialSwitchPreference colorActionBar;
+    private CheckBoxPreference colorActionBar;
     private ColorPickerPreference actionBarColor;
     private ColorPickerPreference actionBarColorNowPlaying;
 	private ListPreference maxBitrateWifi;
@@ -96,13 +96,13 @@ public class SettingsFragment extends PreferenceCompatFragment implements Shared
 	private ListPreference songPressAction;
 	private ListPreference videoPlayer;
 	private ListPreference syncInterval;
-	private MaterialSwitchPreference syncEnabled;
-	private MaterialSwitchPreference syncWifi;
-	private MaterialSwitchPreference syncNotification;
-	private MaterialSwitchPreference syncStarred;
-	private MaterialSwitchPreference syncMostRecent;
-	private MaterialSwitchPreference syncLibrary;
-	private MaterialSwitchPreference replayGain;
+	private CheckBoxPreference syncEnabled;
+	private CheckBoxPreference syncWifi;
+	private CheckBoxPreference syncNotification;
+	private CheckBoxPreference syncStarred;
+	private CheckBoxPreference syncMostRecent;
+	private CheckBoxPreference syncLibrary;
+	private CheckBoxPreference replayGain;
 	private ListPreference replayGainType;
 	private Preference replayGainBump;
 	private Preference replayGainUntagged;
@@ -287,19 +287,19 @@ public class SettingsFragment extends PreferenceCompatFragment implements Shared
 		videoPlayer = (ListPreference) this.findPreference(Constants.PREFERENCES_KEY_VIDEO_PLAYER);
 		songPressAction = (ListPreference) this.findPreference(Constants.PREFERENCES_KEY_SONG_PRESS_ACTION);
 		syncInterval = (ListPreference) this.findPreference(Constants.PREFERENCES_KEY_SYNC_INTERVAL);
-		syncEnabled = (MaterialSwitchPreference) this.findPreference(Constants.PREFERENCES_KEY_SYNC_ENABLED);
-		syncWifi = (MaterialSwitchPreference) this.findPreference(Constants.PREFERENCES_KEY_SYNC_WIFI);
-		syncNotification = (MaterialSwitchPreference) this.findPreference(Constants.PREFERENCES_KEY_SYNC_NOTIFICATION);
-		syncStarred = (MaterialSwitchPreference) this.findPreference(Constants.PREFERENCES_KEY_SYNC_STARRED);
-		syncMostRecent = (MaterialSwitchPreference) this.findPreference(Constants.PREFERENCES_KEY_SYNC_MOST_RECENT);
-		syncLibrary = (MaterialSwitchPreference) this.findPreference(Constants.PREFERENCES_KEY_SYNC_LIBRARY);
-		replayGain = (MaterialSwitchPreference) this.findPreference(Constants.PREFERENCES_KEY_REPLAY_GAIN);
+		syncEnabled = (CheckBoxPreference) this.findPreference(Constants.PREFERENCES_KEY_SYNC_ENABLED);
+		syncWifi = (CheckBoxPreference) this.findPreference(Constants.PREFERENCES_KEY_SYNC_WIFI);
+		syncNotification = (CheckBoxPreference) this.findPreference(Constants.PREFERENCES_KEY_SYNC_NOTIFICATION);
+		syncStarred = (CheckBoxPreference) this.findPreference(Constants.PREFERENCES_KEY_SYNC_STARRED);
+		syncMostRecent = (CheckBoxPreference) this.findPreference(Constants.PREFERENCES_KEY_SYNC_MOST_RECENT);
+		syncLibrary = (CheckBoxPreference) this.findPreference(Constants.PREFERENCES_KEY_SYNC_LIBRARY);
+		replayGain = (CheckBoxPreference) this.findPreference(Constants.PREFERENCES_KEY_REPLAY_GAIN);
 		replayGainType = (ListPreference) this.findPreference(Constants.PREFERENCES_KEY_REPLAY_GAIN_TYPE);
 		replayGainBump = this.findPreference(Constants.PREFERENCES_KEY_REPLAY_GAIN_BUMP);
 		replayGainUntagged = this.findPreference(Constants.PREFERENCES_KEY_REPLAY_GAIN_UNTAGGED);
 		cacheSize = (EditTextPreference) this.findPreference(Constants.PREFERENCES_KEY_CACHE_SIZE);
 		openToTab = (ListPreference) this.findPreference(Constants.PREFERENCES_KEY_OPEN_TO_TAB);
-        colorActionBar = (MaterialSwitchPreference) this.findPreference(Constants.PREFERENCES_KEY_COLOR_ACTION_BAR);
+        colorActionBar = (CheckBoxPreference) this.findPreference(Constants.PREFERENCES_KEY_COLOR_ACTION_BAR);
         actionBarColor = (ColorPickerPreference) this.findPreference(Constants.PREFERENCES_KEY_ACTION_BAR_COLOR);
         actionBarColorNowPlaying = (ColorPickerPreference) this.findPreference(Constants.PREFERENCES_KEY_ACTION_BAR_NOW_PLAYING_COLOR);
 
@@ -404,8 +404,8 @@ public class SettingsFragment extends PreferenceCompatFragment implements Shared
 			}
 		}
 
-		MaterialSwitchPreference chromecastAvailabilityPreference =
-				(MaterialSwitchPreference) findPreference("castChromecastAvailability");
+		CheckBoxPreference chromecastAvailabilityPreference =
+				(CheckBoxPreference) findPreference("castChromecastAvailability");
 		if (chromecastAvailabilityPreference != null) {
 			chromecastAvailabilityPreference.setChecked(GoogleCompat.castAvailable());
 		}
@@ -532,7 +532,6 @@ public class SettingsFragment extends PreferenceCompatFragment implements Shared
             GradientDrawable drawable = new GradientDrawable();
             drawable.setShape(GradientDrawable.RECTANGLE);
             drawable.setColor(color);
-            drawable.setCornerRadius(6f);
             drawable.setSize(sizePx, sizePx);
             drawable.setStroke(2, Color.DKGRAY);
             preference.setIcon(drawable);
@@ -636,26 +635,26 @@ public class SettingsFragment extends PreferenceCompatFragment implements Shared
 		serverPasswordPreference.setSummary("***");
 		serverPasswordPreference.setTitle(R.string.settings_server_password);
 
-		final MaterialSwitchPreference serverTagPreference = new MaterialSwitchPreference(context);
+		final CheckBoxPreference serverTagPreference = new CheckBoxPreference(context);
 		serverTagPreference.setKey(Constants.PREFERENCES_KEY_BROWSE_TAGS + instance);
 		serverTagPreference.setChecked(Util.isTagBrowsing(context, instance));
 		serverTagPreference.setSummary(R.string.settings_browse_by_tags_summary);
 		serverTagPreference.setTitle(R.string.settings_browse_by_tags);
 		serverPasswordPreference.setDialogTitle(R.string.settings_server_password);
 
-		final MaterialSwitchPreference serverSyncPreference = new MaterialSwitchPreference(context);
+		final CheckBoxPreference serverSyncPreference = new CheckBoxPreference(context);
 		serverSyncPreference.setKey(Constants.PREFERENCES_KEY_SERVER_SYNC + instance);
 		serverSyncPreference.setChecked(Util.isSyncEnabled(context, instance));
 		serverSyncPreference.setSummary(R.string.settings_server_sync_summary);
 		serverSyncPreference.setTitle(R.string.settings_server_sync);
 
-		final MaterialSwitchPreference serverAuthHeaderPreference = new MaterialSwitchPreference(context);
+		final CheckBoxPreference serverAuthHeaderPreference = new CheckBoxPreference(context);
 		serverAuthHeaderPreference.setKey(Constants.PREFERENCES_KEY_SERVER_AUTHHEADER + instance);
 		serverAuthHeaderPreference.setChecked(Util.isAuthHeaderEnabled(context, instance));
 		serverAuthHeaderPreference.setSummary(R.string.settings_server_authheaders_summary);
 		serverAuthHeaderPreference.setTitle(R.string.settings_server_authheaders);
 
-		final MaterialSwitchPreference serverAllowInsecurePreference = new MaterialSwitchPreference(context);
+		final CheckBoxPreference serverAllowInsecurePreference = new CheckBoxPreference(context);
 		serverAllowInsecurePreference.setKey(Constants.PREFERENCES_KEY_SERVER_ALLOW_INSECURE + instance);
 		serverAllowInsecurePreference.setChecked(Util.isAllowInsecureEnabled(context, instance));
 		serverAllowInsecurePreference.setSummary(R.string.settings_server_allowinsecure_summary);

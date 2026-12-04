@@ -1,10 +1,14 @@
 apply plugin: 'com.android.application'
 
+def classicPreview = providers.gradleProperty('classicPreview').map { it.toBoolean() }.getOrElse(false)
+
 android {
 	compileSdkVersion 36
 
 	defaultConfig {
-		applicationId "github.paroj.dsub2000"
+		// A separate ID also separates preferences, sync accounts and provider authorities.
+		applicationId = classicPreview ? 'github.paroj.dsub2000.classicpreview' : 'github.paroj.dsub2000'
+		manifestPlaceholders.launcherLabel = classicPreview ? 'DSub2000 Classic Preview' : '@string/common.appname'
 		minSdkVersion 24
 		targetSdkVersion 36
 		versionCode 222

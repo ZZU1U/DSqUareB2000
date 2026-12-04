@@ -8,14 +8,12 @@
 
 	<Button
 		android:id="@+id/location_internal"
-		style="@style/Widget.Material3.Button.TonalButton"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:text="@string/settings.cache_location_internal"/>
 
 	<Button
 		android:id="@+id/location_external"
-		style="@style/Widget.Material3.Button.TonalButton"
 		android:layout_marginLeft="8dp"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"

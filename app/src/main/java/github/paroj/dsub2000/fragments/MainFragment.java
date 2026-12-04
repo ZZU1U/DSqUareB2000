@@ -37,9 +37,7 @@ import github.paroj.dsub2000.view.UpdateView;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 import androidx.core.content.FileProvider;
 
@@ -56,8 +54,6 @@ public class MainFragment extends SelectRecyclerFragment<Integer> implements Mai
 
 	/** The folders the lists can be limited to, null while unknown or when there is nothing to choose */
 	private List<MusicFolder> musicFolders;
-	/** Lists shown on the page that the server does not support */
-	private final Set<Integer> unsupported = new HashSet<>();
 
 	public MainFragment() {
 		super();
@@ -65,8 +61,6 @@ public class MainFragment extends SelectRecyclerFragment<Integer> implements Mai
 		serialize = false;
 		backgroundUpdate = false;
 		alwaysFullscreen = true;
-		// The overview is laid out as tiles
-		largeAlbums = true;
 	}
 
 	@Override
@@ -122,16 +116,6 @@ public class MainFragment extends SelectRecyclerFragment<Integer> implements Mai
 			}
 		}
 		return null;
-	}
-
-	private boolean isShowingSongs() {
-		return Util.getPreferences(context).getBoolean(Constants.PREFERENCES_KEY_MAIN_SHOW_SONGS, false);
-	}
-
-	@Override
-	public void onShowSongsChanged(boolean showSongs) {
-		Util.getPreferences(context).edit().putBoolean(Constants.PREFERENCES_KEY_MAIN_SHOW_SONGS, showSongs).apply();
-		rebuildAdapter();
 	}
 
 	@Override
@@ -227,34 +211,30 @@ public class MainFragment extends SelectRecyclerFragment<Integer> implements Mai
 		List<List<Integer>> sections = new ArrayList<>();
 		List<String> headers = new ArrayList<>();
 
-		// Album and song lists share their slots, so switching between them keeps each list in its spot
-		// and shows which lists the server does not support
-		unsupported.clear();
-		boolean showSongs = isShowingSongs();
-		sections.add(showSongs ? getSongLists() : getAlbumLists());
-		headers.add(MainAdapter.HEADER_LISTS);
+		sections.add(getAlbumLists());
+		headers.add("albums");
 
-		return new MainAdapter(context, headers, sections, unsupported, this, showSongs, musicFolders, getSelectedFolder(), this);
-	}
+		sections.add(getSongLists());
+		headers.add("songs");
 
-	private void addList(List<Integer> lists, int list, boolean supported) {
-		lists.add(list);
-		if(!supported) {
-			unsupported.add(list);
-		}
+		return new MainAdapter(context, headers, sections, this, musicFolders, getSelectedFolder(), this);
 	}
 
 	private List<Integer> getAlbumLists() {
 		List<Integer> albums = new ArrayList<>();
 		albums.add(R.string.main_albums_newest);
-		albums.add(R.string.main_albums_recent);
-		albums.add(R.string.main_albums_frequent);
-		addList(albums, R.string.main_albums_highest, !Util.isTagBrowsing(context));
-		albums.add(R.string.main_albums_starred);
 		albums.add(R.string.main_albums_random);
-		addList(albums, R.string.main_albums_alphabetical, ServerInfo.checkServerVersion(context, "1.8"));
+		if(ServerInfo.checkServerVersion(context, "1.8")) {
+			albums.add(R.string.main_albums_alphabetical);
+		}
+		if(!Util.isTagBrowsing(context)) {
+			albums.add(R.string.main_albums_highest);
+		}
+		albums.add(R.string.main_albums_starred);
 		albums.add(R.string.main_albums_genres);
 		albums.add(R.string.main_albums_year);
+		albums.add(R.string.main_albums_recent);
+		albums.add(R.string.main_albums_frequent);
 		return albums;
 	}
 
@@ -264,19 +244,31 @@ public class MainFragment extends SelectRecyclerFragment<Integer> implements Mai
 		boolean madsonicPlayed = madsonic && ServerInfo.checkServerVersion(context, "2.0.1");
 
 		List<Integer> songs = new ArrayList<>();
-		addList(songs, R.string.main_songs_newest, songLists || madsonic);
-		addList(songs, R.string.main_songs_recent, songLists || madsonic);
-		addList(songs, R.string.main_songs_frequent, songLists || madsonicPlayed);
-		addList(songs, R.string.main_songs_highest, songLists);
-		songs.add(R.string.main_songs_starred);
-		addList(songs, R.string.main_songs_random, ServerInfo.checkServerVersion(context, "1.2.0"));
-		addList(songs, R.string.main_songs_alphabetical, songLists);
-		addList(songs, R.string.main_songs_genres, ServerInfo.checkServerVersion(context, "1.9"));
-		addList(songs, R.string.main_songs_year, songLists);
-		if(madsonicPlayed) {
-			// Madsonic only, there is no matching album list
-			songs.add(R.string.main_songs_top_played);
+		if(songLists) {
+			songs.add(R.string.main_songs_newest);
+			songs.add(R.string.main_songs_recent);
+			songs.add(R.string.main_songs_frequent);
+			songs.add(R.string.main_songs_highest);
+			songs.add(R.string.main_songs_alphabetical);
+			songs.add(R.string.main_songs_year);
+		} else if(madsonic) {
+			songs.add(R.string.main_songs_newest);
+			if(madsonicPlayed) {
+				songs.add(R.string.main_songs_top_played);
+			}
+			songs.add(R.string.main_songs_recent);
+			if(madsonicPlayed) {
+				songs.add(R.string.main_songs_frequent);
+			}
 		}
+
+		if(ServerInfo.checkServerVersion(context, "1.2.0")) {
+			songs.add(R.string.main_songs_random);
+		}
+		if(ServerInfo.checkServerVersion(context, "1.9")) {
+			songs.add(R.string.main_songs_genres);
+		}
+		songs.add(R.string.main_songs_starred);
 		return songs;
 	}
 
@@ -465,11 +457,6 @@ public class MainFragment extends SelectRecyclerFragment<Integer> implements Mai
 
 	@Override
 	public void onItemClicked(UpdateView<Integer> updateView, Integer item) {
-		if (unsupported.contains(item)) {
-			Util.toast(context, R.string.main_not_supported);
-			return;
-		}
-
 		if (item == R.string.main_albums_newest) {
 			showAlbumList("newest");
 		} else if (item == R.string.main_albums_random) {

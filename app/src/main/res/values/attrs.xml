@@ -67,6 +67,7 @@
 	<attr name="drawerTitleStyle" format="reference"/>
 	<attr name="drawerSubtitleStyle" format="reference"/>
 	<attr name="drawerHeaderBackground" format="reference"/>
+	<attr name="card_background" format="color|reference"/>
 
 	<declare-styleable name="SeekBarPreference">
 		<attr name="min" format="integer"/>

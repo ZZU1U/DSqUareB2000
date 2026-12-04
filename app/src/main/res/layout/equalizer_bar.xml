@@ -15,7 +15,7 @@
 	<TextView
 		android:id="@+id/equalizer.level"
 		android:text="0 dB"
-		android:textAppearance="?attr/textAppearanceBodySmall"
+		android:textSize="12sp"
 		android:gravity="right"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
@@ -30,4 +30,3 @@
 		android:layout_height="wrap_content"
 		android:layout_below="@+id/equalizer.frequency"/>
 </RelativeLayout>
-

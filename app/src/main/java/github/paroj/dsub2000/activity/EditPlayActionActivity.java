@@ -28,7 +28,7 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
-import com.google.android.material.materialswitch.MaterialSwitch;
+import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -51,11 +51,11 @@ import github.paroj.dsub2000.util.Util;
 import github.paroj.dsub2000.view.FormTextInputLayout;
 
 public class EditPlayActionActivity extends SubsonicActivity {
-	private MaterialSwitch shuffleCheckbox;
-	private MaterialSwitch startYearCheckbox;
+	private CheckBox shuffleCheckbox;
+	private CheckBox startYearCheckbox;
 	private TextInputLayout startYearLayout;
 	private EditText startYearBox;
-	private MaterialSwitch endYearCheckbox;
+	private CheckBox endYearCheckbox;
 	private TextInputLayout endYearLayout;
 	private EditText endYearBox;
 	private TextInputLayout genreLayout;
@@ -73,7 +73,7 @@ public class EditPlayActionActivity extends SubsonicActivity {
 		final Activity context = this;
 		doNothing = context.getResources().getString(R.string.tasker_edit_do_nothing);
 
-		shuffleCheckbox = (MaterialSwitch) findViewById(R.id.edit_shuffle_checkbox);
+		shuffleCheckbox = (CheckBox) findViewById(R.id.edit_shuffle_checkbox);
 		shuffleCheckbox.setText(FormTextInputLayout.stripLabel(getString(R.string.tasker_edit_shuffle_mode)));
 		shuffleCheckbox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
 			@Override
@@ -84,7 +84,7 @@ public class EditPlayActionActivity extends SubsonicActivity {
 			}
 		});
 
-		startYearCheckbox = (MaterialSwitch) findViewById(R.id.edit_start_year_checkbox);
+		startYearCheckbox = (CheckBox) findViewById(R.id.edit_start_year_checkbox);
 		startYearCheckbox.setText(FormTextInputLayout.stripLabel(getString(R.string.tasker_edit_shuffle_start_year)));
 		startYearLayout = (TextInputLayout) findViewById(R.id.edit_start_year_layout);
 		startYearBox = (EditText) findViewById(R.id.edit_start_year);
@@ -96,7 +96,7 @@ public class EditPlayActionActivity extends SubsonicActivity {
 			}
 		});
 		
-		endYearCheckbox = (MaterialSwitch) findViewById(R.id.edit_end_year_checkbox);
+		endYearCheckbox = (CheckBox) findViewById(R.id.edit_end_year_checkbox);
 		endYearCheckbox.setText(FormTextInputLayout.stripLabel(getString(R.string.tasker_edit_shuffle_end_year)));
 		endYearLayout = (TextInputLayout) findViewById(R.id.edit_end_year_layout);
 		endYearBox = (EditText) findViewById(R.id.edit_end_year);

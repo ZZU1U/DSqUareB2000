@@ -18,7 +18,7 @@
 			android:singleLine="true"/>
 	</github.paroj.dsub2000.view.FormTextInputLayout>
 
-	<com.google.android.material.materialswitch.MaterialSwitch
+	<CheckBox
 		android:id="@+id/save_playlist_overwrite"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"

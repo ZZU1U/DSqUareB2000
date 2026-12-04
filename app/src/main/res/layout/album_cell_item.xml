@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	style="@style/Widget.DSub2000.GridCard"
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
 	android:layout_margin="2dp">
@@ -67,7 +68,7 @@
 						android:layout_width="0dp"
 						android:layout_weight="1"
 						android:layout_height="wrap_content"
-						android:textAppearance="?attr/textAppearanceBodySmall"
+						android:textSize="12sp"
 						android:textColor="?android:textColorSecondary"
 						android:singleLine="true"
 						android:text="@string/search.artists"
@@ -95,4 +96,4 @@
 		</LinearLayout>
 
 	</LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+</FrameLayout>
