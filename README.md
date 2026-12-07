@@ -1,17 +1,18 @@
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/O5O514FGIG)
 
-# DSub2000
+# DSqUareB2000
 
-Connect to your Subsonic server and listen to your music wherever you go. Songs
-are cached for playback to save on your mobile bandwidth and to make them
-available when you have no connection at all.
+A fork of [DSub2000](https://github.com/paroj/DSub2000) with the classic square
+interface. Connect to your Subsonic-compatible server and listen to your music
+wherever you go. Songs are cached for playback to save mobile bandwidth and
+make them available offline.
 
 Subsonic is a cross-platform FOSS media server that's capable of indexing very
 large media collections. The server can transcode if necessary so that the app
 can play files that your device may not normally support.
 
 [<img src="https://f-droid.org/badge/get-it-on.png"
-    alt="Get it on F-Droid"
+    alt="Get upstream DSub2000 on F-Droid"
     height="80">](https://f-droid.org/packages/github.paroj.dsub2000)
 
 ## Test the classic UI on a phone
@@ -21,12 +22,13 @@ pushing your changes, open the fork's **Actions → CI Build → Run workflow**.
 Choose your branch and check **Build a side-by-side APK for a physical phone**.
 If the fork shows a prompt to enable workflows, enable them first.
 
-When the run succeeds, download **DSub2000 Classic Preview APK** from its
+When the run succeeds, download **DSqUareB2000 Preview APK** from its
 Artifacts section. Unzip it, transfer the APK to your Android phone, and open
 it with the phone's file manager. Android may ask you to allow installs from that
-source. Open **DSub2000 Classic Preview**, add your Navidrome server, and leave the
-cache location at its default. This preview has its own app ID and does not
-replace your existing DSub2000 install or use its settings and cache.
+source. Open **DSqUareB2000**. If this is a fresh preview install, add your
+Navidrome server and leave the cache location at its default. The APK upgrades
+the previous DSub2000 Classic Preview and does not replace your regular DSub2000
+installation or use its settings and cache.
 
 Try the Albums and Songs sections, folder picker (if the server has multiple
 music folders), album grid, Settings, and playback/seek in Now Playing. Check

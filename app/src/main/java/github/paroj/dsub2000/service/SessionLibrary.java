@@ -48,7 +48,7 @@ public final class SessionLibrary {
     }
 
     public MediaItem root() {
-        return folder(ROOT, "DSub2000", null);
+        return folder(ROOT, service.getString(R.string.common_appname), null);
     }
 
     public synchronized MediaItem getItem(String id) {

@@ -43,7 +43,7 @@
 
     <supports-screens android:anyDensity="true" android:xlargeScreens="true" android:largeScreens="true" android:normalScreens="true" android:smallScreens="true"/>
 
-    <application android:label="${launcherLabel}"
+    <application android:label="@string/common.appname"
     	android:backupAgent="github.paroj.dsub2000.util.SettingsBackupAgent"
     	android:icon="@drawable/launch"
     	android:theme="@style/Theme.DSub2000.Light"
@@ -109,7 +109,7 @@
 		</activity>
 
         <service android:name="github.paroj.dsub2000.service.DownloadService"
-                 android:label="DSub Playback Service"
+                 android:label="@string/common.appname"
                  android:foregroundServiceType="mediaPlayback"
                  android:exported="true">
 			<intent-filter>

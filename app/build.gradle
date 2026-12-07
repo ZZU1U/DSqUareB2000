@@ -8,12 +8,11 @@ android {
 	defaultConfig {
 		// A separate ID also separates preferences, sync accounts and provider authorities.
 		applicationId = classicPreview ? 'github.paroj.dsub2000.classicpreview' : 'github.paroj.dsub2000'
-		manifestPlaceholders.launcherLabel = classicPreview ? 'DSub2000 Classic Preview' : '@string/common.appname'
 		minSdkVersion 24
 		targetSdkVersion 36
 		versionCode 223
 		versionName '5.8.2'
-		setProperty("archivesBaseName", "DSub2000_$versionName")
+		setProperty("archivesBaseName", "DSqUareB2000_$versionName")
         resourceConfigurations += ['de', 'es', 'fr', 'hu', 'nl', 'pt-rPT', 'ru', 'sv', 'zh']
 		resValue 'string', 'account_type.subsonic', applicationId + ".subsonic"
 		resValue 'string', 'provider.search', applicationId + ".provider.DSubSearchProvider"

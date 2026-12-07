@@ -34,15 +34,21 @@ jobs:
     - name: Sign the apk with debug key
       run: /usr/local/lib/android/sdk/build-tools/34.0.0/apksigner sign --ks debug.keystore --ks-pass pass:android --ks-key-alias androiddebugkey app/build/outputs/apk/floss/release/*-release.apk
 
-    - name: Verify the preview installs separately
-      if: ${{ inputs.classic_preview }}
+    - name: Verify the APK name and package
+      env:
+        CLASSIC_PREVIEW: ${{ inputs.classic_preview }}
       run: |
         badging=$(/usr/local/lib/android/sdk/build-tools/34.0.0/aapt dump badging app/build/outputs/apk/floss/release/*-release.apk)
-        printf '%s\n' "$badging" | grep -q "^package: name='github\.paroj\.dsub2000\.classicpreview' "
+        printf '%s\n' "$badging" | grep -Fx "application-label:'DSqUareB2000'"
+        package='github.paroj.dsub2000'
+        if [ "$CLASSIC_PREVIEW" = 'true' ]; then
+          package="$package.classicpreview"
+        fi
+        printf '%s\n' "$badging" | grep -F "package: name='$package' "
 
     - uses: actions/upload-artifact@v7
       with:
-        name: ${{ inputs.classic_preview && 'DSub2000 Classic Preview APK' || 'DSub2000 APK' }}
+        name: ${{ inputs.classic_preview && 'DSqUareB2000 Preview APK' || 'DSqUareB2000 APK' }}
         path: app/build/outputs/apk/floss/release/*-release.apk
         compression-level: 0
 
